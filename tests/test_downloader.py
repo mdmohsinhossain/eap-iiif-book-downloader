@@ -313,7 +313,7 @@ class LauncherTests(unittest.TestCase):
 
     def test_missing_venv_python_does_not_delete_existing_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            checkout = Path(directory)
+            checkout = Path(directory).resolve()
             folder = checkout / ".venv"
             folder.mkdir()
             user_file = folder / "notes.txt"
