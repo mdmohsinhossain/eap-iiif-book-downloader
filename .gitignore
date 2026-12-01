@@ -10,3 +10,5 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+# workflow project record, kept out of git (scripts/setup/new_project.py)
+.ai/

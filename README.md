@@ -1,228 +1,61 @@
 # EAP IIIF Book Downloader
 
-Download a British Library Endangered Archives Programme (EAP) archive item as a clean, locally saved PDF.
+Save a digitised item from the British Library’s Endangered Archives Programme (EAP) as a PDF or a set of JPEGs for offline reading.
 
-This is a Python-only project. It works on Windows, macOS, and Linux, and it does not need any bundled software.
+## Quick start
 
-Created by [Md Mohsin Hossain](https://mdmohsinhossain.github.io/).
+Install Python 3.10 or newer on Windows, macOS, or Linux, then clone or download this repository. Open a terminal in the repository folder and run one of the commands below. The first PDF run installs `img2pdf` in the checkout’s `.venv` and needs internet access.
 
-## What This Tool Does
-
-Given an EAP archive URL such as:
-
-```text
-https://eap.bl.uk/archive-file/EAP127-6-70
-```
-
-the downloader:
-
-1. Converts the archive URL to the matching IIIF image URL.
-2. Detects the number of pages.
-3. Downloads the page images in order.
-4. Creates one PDF named after the book.
-5. Deletes the temporary page images after the PDF is successfully created.
-
-Default output:
-
-```text
-output/<BookName>/<BookName>.pdf
-```
-
-Example output:
-
-```text
-output/Sekh Pharider Puthi/Sekh Pharider Puthi.pdf
-```
-
-## Why This Project Exists
-
-The EAP website is excellent for browsing digitised archive material online, but researchers, students, and readers sometimes need a local PDF for offline study, annotation, citation checking, or easier reading.
-
-This project is especially useful for EAP127, **Archiving 'popular market' Bengali books**, which contains many digitised Bengali popular-market books and related printed material.
-
-Start browsing EAP127 here:
-
-```text
-https://eap.bl.uk/project/EAP127
-```
-
-On that page, open **View archives from this project** to see the individual archive records. Open a book/item, copy its `archive-file` URL, and pass that URL to this tool.
-
-## Quick Start
-
-First install Python 3 if it is not already installed.
-
-Then clone or download this repository and open a terminal in the project folder.
-
-### Linux Or macOS
-
-Run:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
-```
-
-If macOS/Linux says the launcher is not executable:
-
-```bash
-chmod +x run_eap_book.sh
-```
-
-Then run the command again.
-
-### Windows
-
-Open a terminal in this project folder and run:
+**Windows**
 
 ```bat
-run_eap_book.bat "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
+.\run_eap_book.bat "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
 ```
 
-## First Run Behavior
+**macOS or Linux**
 
-The launcher scripts are designed to be plug and play:
-
-- They create a local `.venv` folder.
-- They install the required Python package from `requirements.txt`.
-- They run `get_eap_book.py` with your URL and options.
-
-Do **not** upload `.venv` to GitHub. It is machine-specific and already ignored by `.gitignore`.
-
-## Common Examples
-
-Download a book as a PDF:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
+```sh
+sh run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
 ```
 
-Download using the IIIF image base URL directly:
-
-```bash
-./run_eap_book.sh "https://images.eap.bl.uk/EAP127/EAP127_6_70" --book-name "Sekh Pharider Puthi"
-```
-
-Keep page images after creating the PDF:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi" --keep-images
-```
-
-Download images only, without creating a PDF:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi" --no-pdf
-```
-
-Download only a few pages for testing:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Test Book" --pages 5
-```
-
-Use a different parent output folder:
-
-```bash
-./run_eap_book.sh "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi" --out-dir ".tmp/manual-test"
-```
-
-On Windows, use `run_eap_book.bat` instead of `./run_eap_book.sh`.
-
-## How To Find The Right URL
-
-Use an archive item URL from the EAP site:
-
-```text
-https://eap.bl.uk/archive-file/EAP127-6-70
-```
-
-The script automatically converts it to:
-
-```text
-https://images.eap.bl.uk/EAP127/EAP127_6_70
-```
-
-You can pass either URL format.
-
-## Manual Python Setup
-
-You can also run the Python script directly.
-
-Linux/macOS:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python get_eap_book.py "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
-```
-
-Windows:
-
-```bat
-py -3 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe get_eap_book.py "https://eap.bl.uk/archive-file/EAP127-6-70" --book-name "Sekh Pharider Puthi"
-```
+The example writes `output/Sekh Pharider Puthi/Sekh Pharider Puthi.pdf` inside the repository. Copy an `archive-file` link from an EAP item or use its IIIF image URL, such as `https://images.eap.bl.uk/EAP127/EAP127_6_70`. The example comes from [EAP127, a collection of popular-market Bengali books](https://eap.bl.uk/project/EAP127).
 
 ## Options
 
-| Option | Description |
+| Option | What it does |
 | --- | --- |
-| `url` | Required. EAP archive URL or `images.eap.bl.uk` IIIF base URL. |
-| `--pages` | Known page count. If omitted, the script auto-detects pages. |
-| `--book-name` | Name used for the output folder, page images, and PDF. |
-| `--out-dir` | Parent output folder. Defaults to `output/` inside this project. |
-| `--delay-ms` | Delay between page requests in milliseconds. Default: `300`. |
-| `--pdf` | Create a PDF after downloading images. This is the default. |
-| `--no-pdf` | Download page images only. |
-| `--keep-images` | Keep page images after successful PDF creation. |
-| `--overwrite` | Redownload existing page images. |
-| `--delete-images-on-failure` | Delete expected page images if PDF creation fails. |
+| `--book-name NAME` | Sets the folder and filename prefix. Defaults to `EAP_Book`. |
+| `--out-dir PATH` | Writes to a different parent folder. Relative paths start at your current directory. |
+| `--pages N` | Downloads the first N pages and skips page-count discovery. |
+| `--no-pdf` | Saves JPEGs only. Python’s standard library is sufficient. |
+| `--pdf` | Creates a PDF. This is the default. |
+| `--keep-images` | Keeps the JPEGs after successful PDF creation. |
+| `--overwrite` | Downloads fresh page images and allows replacing an untracked PDF. |
+| `--delete-images-on-failure` | Removes tracked page images if PDF creation fails. The default keeps them for retry. |
+| `--delay-ms N` | Sets the pause between pages in milliseconds. Defaults to 300. |
 
-Show all options:
+For help or to use your own Python environment, run `python get_eap_book.py --help` (use `python3` if that is the command on your system). For direct PDF runs, first install the dependency with `python -m pip install -r requirements.txt` in that environment.
 
-```bash
-./run_eap_book.sh --help
-```
+## Retrying a download
 
-## Output And Cleanup
+Run the same command again to reuse completed page images from the same item. The downloader records the source and page files in a hidden file in the book folder. Successful PDF runs remove the tracked JPEGs unless you use `--keep-images`.
 
-By default, downloads stay inside this repository:
+If the folder contains JPEGs or a PDF from an older run without a source record, use a fresh `--out-dir` to keep those files, or use `--overwrite` to replace the matching files. Use a different output folder or book name for each archive item. If automatic discovery stops with a server error and you know the page count, rerun with `--pages N`.
+
+If the launcher reports a broken `.venv`, move that folder aside before retrying, or run the Python script with your own environment.
+
+## Development
 
 ```text
-output/<BookName>/
+get_eap_book.py         Command entry point
+eap_downloader/         CLI, IIIF requests, output handling, and launcher setup
+tests/                  Offline regression tests
 ```
 
-For a successful PDF run, the final folder contains only the PDF:
+Run `python -m unittest discover -s tests -v` from the repository folder. Install `requirements.txt` to include the test that builds and inspects a real PDF.
 
-```text
-output/<BookName>/<BookName>.pdf
-```
+## Use and license
 
-Temporary page images are removed only after the PDF is created successfully. If PDF creation fails, images are kept so you can retry without downloading them again.
+Use the downloader for research, study, and other non-commercial work. Respect the EAP site’s access and reuse terms and any notices for the material. Keep the default request delay for routine downloads.
 
-The script only deletes files it expects to have created. It does not delete unrelated files in your output folder.
-
-## Repo Files
-
-| File | Purpose |
-| --- | --- |
-| `get_eap_book.py` | Main Python downloader. |
-| `run_eap_book.sh` | Linux/macOS launcher. |
-| `run_eap_book.bat` | Windows launcher. |
-| `requirements.txt` | Python dependency list. |
-| `output/` | Local generated downloads. Ignored by Git. |
-| `.venv/` | Local Python environment. Ignored by Git. |
-
-## Responsible Use
-
-Use this tool for educational, research, and non-commercial purposes. Keep the default delay between requests unless you have a good reason to change it. Respect the British Library EAP site's terms and any access notes shown for the material.
-
-## License
-
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). See `LICENSE`.
-
-## Author
-
-Md Mohsin Hossain  
-Website: https://mdmohsinhossain.github.io/
+Created by [Md Mohsin Hossain](https://mdmohsinhossain.github.io/). The downloader is licensed under [CC BY-NC 4.0](LICENSE).
